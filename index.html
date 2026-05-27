@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+overflow:hidden;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+height:100vh;
+color:white;
+position:relative;
+}
+
+/* PASSWORD LOCK */
+
+#lockScreen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:99999;
+}
+
+.lock-title{
+font-family:'Pacifico',cursive;
+font-size:40px;
+margin-bottom:20px;
+}
+
+#passwordInput{
+padding:14px 20px;
+border:none;
+border-radius:30px;
+font-size:18px;
+width:260px;
+text-align:center;
+outline:none;
+}
+
+#lockScreen button{
+margin-top:20px;
+padding:12px 30px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff4f81;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* Slides */
+
+.slide{
+width:100%;
+height:100vh;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:25px;
+animation:fade 1s ease;
+position:absolute;
+top:0;
+left:0;
+}
+
+.slide.active{
+display:flex;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* Text */
+
+.typewriter{
+font-size:30px;
+font-family:'Pacifico',cursive;
+max-width:850px;
+line-height:1.7;
+text-shadow:0 0 10px rgba(255,255,255,0.5);
+white-space:pre-wrap;
+}
+
+.small{
+font-size:24px;
+}
+
+/* Arrow */
+
+.arrow{
+margin-top:35px;
+font-size:60px;
+cursor:pointer;
+animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+0%,100%{
+transform:translateX(0);
+}
+50%{
+transform:translateX(12px);
+}
+}
+
+/* Images */
+
+.photo{
+width:320px;
+max-width:85vw;
+border:10px solid white;
+border-radius:25px;
+box-shadow:0 0 25px rgba(255,255,255,0.8);
+margin-bottom:20px;
+}
+
+/* Floating Hearts */
+
+.heart{
+position:absolute;
+font-size:25px;
+animation:float 8s linear forwards;
+cursor:pointer;
+user-select:none;
+}
+
+@keyframes float{
+from{
+transform:translateY(100vh) scale(1);
+opacity:1;
+}
+to{
+transform:translateY(-20vh) scale(1.5);
+opacity:0;
+}
+}
+
+/* Floating Petals */
+
+.petal{
+position:absolute;
+top:-50px;
+font-size:24px;
+animation:petalFall linear forwards;
+pointer-events:none;
+opacity:0.9;
+}
+
+@keyframes petalFall{
+
+0%{
+transform:translateY(-10vh) rotate(0deg);
+opacity:1;
+}
+
+100%{
+transform:translateY(110vh) rotate(360deg);
+opacity:0;
+}
+
+}
+
+/* Burst */
+
+.burst{
+position:absolute;
+font-size:22px;
+animation:burstAnim 0.6s ease forwards;
+pointer-events:none;
+}
+
+@keyframes burstAnim{
+from{
+transform:scale(0.5);
+opacity:1;
+}
+to{
+transform:scale(2);
+opacity:0;
+}
+}
+
+/* FINAL POPUP */
+
+#finalPopup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+background:rgba(0,0,0,0.6);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:9999;
+backdrop-filter:blur(6px);
+}
+
+.popup-box{
+background:white;
+color:#ff4f81;
+padding:35px;
+border-radius:25px;
+text-align:center;
+width:85%;
+max-width:350px;
+animation:popupAnim 0.5s ease;
+}
+
+.popup-box h1{
+font-family:'Pacifico',cursive;
+margin-bottom:15px;
+}
+
+.popup-box p{
+font-size:18px;
+line-height:1.6;
+}
+
+.popup-box button{
+margin-top:20px;
+padding:10px 25px;
+border:none;
+border-radius:25px;
+background:#ff4f81;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+@keyframes popupAnim{
+
+from{
+transform:scale(0.5);
+opacity:0;
+}
+
+to{
+transform:scale(1);
+opacity:1;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD LOCK -->
+
+<div id="lockScreen">
+
+<h1 class="lock-title">Enter Password 💖</h1>
+
+<input type="password" id="passwordInput"
+placeholder="Enter Password">
+
+<button onclick="checkPassword()">
+Unlock ✨
+</button>
+
+</div>
+
+<!-- Slide 1 -->
+
+<div class="slide active" id="slide1">
+<div class="typewriter"
+data-text="Hello Fabiha! 💖"></div>
+
+<div class="arrow"
+onclick="nextSlide(2)">⇨</div>
+</div>
+
+<!-- Slide 2 -->
+
+<div class="slide" id="slide2">
+<div class="typewriter small"
+data-text="Today is 24 July ✨"></div>
+
+<div class="arrow"
+onclick="nextSlide(3)">⇨</div>
+</div>
+
+<!-- Slide 3 -->
+
+<div class="slide" id="slide3">
+<div class="typewriter small"
+data-text="You are 17 Congratulations 🎉"></div>
+
+<div class="arrow"
+onclick="nextSlide(4)">⇨</div>
+</div>
+
+<!-- Slide 4 -->
+
+<div class="slide" id="slide4">
+<div class="typewriter small"
+data-text="You know u are my best part of life🥀. Most often you are the cause of my smile. I Didn't ignore u. I love u always. Hope u will be always happy. Be happy always if you happy i also happy. Whatever hope we will be together 😏✊. if we won't not tension life is short enjoy who you get.">
+</div>
+
+<div class="arrow"
+onclick="nextSlide(5)">⇨</div>
+</div>
+
+<!-- Slide 5 -->
+
+<div class="slide" id="slide5">
+<div class="typewriter small"
+data-text="Its have been more than a year. A lots of memory, laughter, cry and enjoyments which can't be forgetten.">
+
+</div>
+
+<div class="arrow"
+onclick="nextSlide(6)">⇨</div>
+</div>
+
+<!-- NEW SLIDE 6 -->
+
+<div class="slide" id="slide6">
+
+<div class="typewriter small"
+data-text="Suno, jiyo, khush raho, muskurao, kya pata kal ho naa ho.">
+</div>
+
+<div class="arrow"
+onclick="nextSlide(7)">⇨</div>
+
+</div>
+
+<!-- NEW SLIDE 7 -->
+
+<div class="slide" id="slide7">
+
+<div class="typewriter"
+data-text="Be smile 😊"></div>
+
+<div class="arrow"
+onclick="nextSlide(8)">⇨</div>
+
+</div>
+
+<!-- Slide 8 -->
+
+<div class="slide" id="slide8">
+<div class="typewriter"
+data-text="Be happy 💗"></div>
+
+<div class="arrow"
+onclick="nextSlide(9)">⇨</div>
+</div>
+
+<!-- Slide 9 -->
+
+<div class="slide" id="slide9">
+
+<img class="photo" src="fabiha.png">
+
+<div class="typewriter"
+data-text="Happy Birthday 🎉🕊️"></div>
+
+<div class="arrow"
+onclick="nextSlide(10)">⇨</div>
+
+</div>
+
+<!-- Slide 10 -->
+
+<div class="slide" id="slide10">
+
+<img class="photo" src="cat.png">
+
+<div class="typewriter"
+data-text="Again Happy Birthday 💖"></div>
+
+</div>
+
+<!-- FINAL POPUP -->
+
+<div id="finalPopup">
+
+<div class="popup-box">
+
+<h1>💖 Final Surprise 💖</h1>
+
+<p>
+Thank you for being in my life 🌸<br>
+Stay happy always my queen 👑
+</p>
+
+<button onclick="closePopup()">
+Aww 💕
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* PASSWORD */
+
+function checkPassword(){
+
+const pass =
+document.getElementById('passwordInput').value;
+
+if(pass === "Labiba"){
+
+document.getElementById('lockScreen')
+.style.display = "none";
+
+}
+else{
+
+alert("Wrong Password 😢");
+
+}
+
+}
+
+/* SLIDES */
+
+function nextSlide(num){
+
+document.querySelectorAll('.slide')
+.forEach(slide=>{
+slide.classList.remove('active');
+});
+
+const current =
+document.getElementById('slide'+num);
+
+current.classList.add('active');
+
+startTyping(current);
+
+/* LAST SLIDE POPUP */
+
+if(num === 10){
+
+setTimeout(()=>{
+
+document.getElementById('finalPopup')
+.style.display = "flex";
+
+},2500);
+
+}
+
+}
+
+/* TYPEWRITER */
+
+function startTyping(slide){
+
+const element =
+slide.querySelector('.typewriter');
+
+if(!element) return;
+
+const text =
+element.getAttribute('data-text');
+
+element.innerHTML = "";
+
+let i = 0;
+
+const interval = setInterval(()=>{
+
+element.innerHTML += text.charAt(i);
+
+i++;
+
+if(i >= text.length){
+
+clearInterval(interval);
+
+}
+
+},40);
+
+}
+
+/* START FIRST SLIDE */
+
+startTyping(document.getElementById('slide1'));
+
+/* FLOATING HEARTS */
+
+function createHeart(){
+
+const heart =
+document.createElement('div');
+
+heart.classList.add('heart');
+
+heart.innerHTML = '💗';
+
+heart.style.left =
+Math.random()*100 + 'vw';
+
+heart.style.fontSize =
+(Math.random()*25 + 20) + 'px';
+
+document.body.appendChild(heart);
+
+/* BURST */
+
+heart.onclick = () => {
+
+const burst =
+document.createElement('div');
+
+burst.classList.add('burst');
+
+burst.innerHTML = '💖✨';
+
+burst.style.left = heart.style.left;
+burst.style.top = heart.style.top;
+
+document.body.appendChild(burst);
+
+heart.remove();
+
+setTimeout(()=>{
+burst.remove();
+},600);
+
+};
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+
+}
+
+setInterval(createHeart,500);
+
+/* FLOATING PETALS */
+
+function createPetal(){
+
+const petal =
+document.createElement('div');
+
+petal.classList.add('petal');
+
+petal.innerHTML = '🌸';
+
+petal.style.left =
+Math.random()*100 + 'vw';
+
+petal.style.animationDuration =
+(Math.random()*5 + 5) + 's';
+
+petal.style.fontSize =
+(Math.random()*15 + 18) + 'px';
+
+document.body.appendChild(petal);
+
+setTimeout(()=>{
+petal.remove();
+},10000);
+
+}
+
+setInterval(createPetal,700);
+
+/* CLOSE POPUP */
+
+function closePopup(){
+
+document.getElementById('finalPopup')
+.style.display = "none";
+
+}
+
+</script>
+
+</body>
+</html>
